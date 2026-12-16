@@ -35,8 +35,42 @@ A real-time **on-device TinyML predictive maintenance and active hazard mitigati
 </p>
 
 1. **Sensing Tier:** Shared `100 kHz` I2C1 bus (`ADXL345`, `BMP180`, `16x2 PCF8574 LCD`), 12-bit `ADC1` channels (`MQ-2` via `10 kΩ / 20 kΩ` divider, `ACS712-05B`), and 1-wire `DHT11`.
-2. **Edge Compute Tier:** Bare-metal Embedded C firmware performs feature extraction, runs the TinyML neural network classifier, and evaluates the 7-state Safety Finite State Machine (FSM).
+2. **Edge Compute Tier:** Bare-metal Embedded C firmware performs feature extraction, runs the TinyML neural network classifier, and evaluates the Safety Finite State Machine (FSM).
 3. **Actuation & Cloud Tier:** Drives optocoupled relays (`PB12` motor contactor, `PB14` purge pump/solenoid), 2N2222-switched buzzer (`PB13`), local `16x2` LCD alerts, and HTTP POST telemetry via ESP8266 AT commands.
+
+---
+
+## Hardware Validation & 16x2 LCD Diagnostics
+
+| Bearing Damage | Unbalanced Load | Overload Fault |
+| :---: | :---: | :---: |
+| ![Bearing Damage LCD](images/lcd_bearing_damage.jpg) | ![Unbalanced Load LCD](images/lcd_unbalanced_load.jpg) | ![Overload Fault LCD](images/lcd_overload_fault.jpg) |
+
+| Toxic Gas Hazard | High Temperature Alert |
+| :---: | :---: |
+| ![Toxic Gas LCD](images/lcd_toxic_gas.jpg) | ![High Temp LCD](images/lcd_high_temp.jpg) |
+
+---
+
+## MATLAB & Simulink Simulation Results
+
+![MATLAB 4-Panel Multi-Domain Simulation](images/matlab_simulation_results.jpg)
+
+<p align="center">
+  <img src="images/simulink_model.png" alt="Simulink FFT Model Architecture" width="48%" />
+  <img src="images/simulink_spectrum_analyzer.png" alt="Simulink Spectrum Analyzer Output" width="48%" />
+</p>
+
+---
+
+## Web Cloud Dashboard & Historical Analytics
+
+<p align="center">
+  <img src="images/web_dashboard_live_sensors.jpg" alt="Live Sensor Readings and AI Predictions" width="48%" />
+  <img src="images/web_dashboard_fault_status.jpg" alt="Fault Status and AI Predictions" width="48%" />
+</p>
+
+![Historical Data Analytics Table](images/web_dashboard_history.jpg)
 
 ---
 
@@ -60,8 +94,8 @@ A real-time **on-device TinyML predictive maintenance and active hazard mitigati
 
 ```text
 edge-ai-ev-safety-stm32/
-├── firmware/                         # STM32F103 bare-metal Embedded C (Src/, Inc/, Startup/, .cproject)
-├── images/                           # Hardware prototype photo, block diagram & flowchart
+├── firmware/                         # STM32F103 bare-metal Embedded C (Src/, Inc/, Startup/, .project, .cproject, .ld)
+├── images/                           # Hardware prototype, LCD alerts, MATLAB/Simulink plots & dashboard screenshots
 ├── matlab/
 │   ├── signal_processing_safety_fsm.m            # 800 Hz RMS/MAD feature extraction & Safety FSM plots
 │   ├── ev_safety_simulation.m                    # 4-panel FFT, ADXL345, spectrogram & gas simulation
