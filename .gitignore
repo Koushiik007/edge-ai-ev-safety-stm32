@@ -1,0 +1,40 @@
+# Secrets & Local Credentials (NEVER commit)
+.env
+.env.*
+web-dashboard/connection.php
+firmware/Core/Inc/secrets.h
+**/secrets.h
+
+# STM32CubeIDE Build Artifacts
+firmware/Debug/
+firmware/Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.launch
+.metadata/
+.settings/
+
+# MATLAB / Simulink Temporary & Autosave Files
+*.asv
+*.slxc
+slprj/
+
+# Python / Virtual Environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
